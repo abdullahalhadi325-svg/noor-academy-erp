@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@theme{
+  --color-ivory:#FAF5EA; --color-cream:#F3EAD6; --color-sand:#E9DCC0;
+  --color-navy:#0B1F3A; --color-navy2:#14315C; --color-navy3:#1D4479;
+  --color-amber:#D98E1B; --color-amber2:#F2B544; --color-amberbg:#FBF0DA;
+  --color-ink:#1B2432; --color-muted:#5D6878; --color-faint:#8B94A3;
+  --color-line:#E6DAC2; --color-card:#FFFDF7;
+  --color-good:#177245; --color-bad:#B3261E;
+  --font-display:"Baloo Da 2","Noto Sans Bengali",sans-serif;
+  --font-body:"Noto Sans Bengali","Manrope",sans-serif;
+}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none;scroll-behavior:smooth}
+body{overflow-x:clip;background:var(--color-ivory);color:var(--color-ink);font-family:var(--font-body);line-height:1.55}
+input,textarea,select{font-size:16px}
+button,a,[role="button"]{touch-action:manipulation}
+button,[role="button"]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{cursor:pointer;transition:transform .12s ease-out,background .15s,opacity .15s,box-shadow .15s}
+button:active{transform:scale(.97)}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{scrollbar-width:none}
+.sheet-scroll{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.safe-b{padding-bottom:calc(env(safe-area-inset-bottom,0px))}
+.arch{border-radius:999px 999px 20px 20px}
+.pattern{background-image:radial-gradient(rgba(242,181,68,.16) 1.2px,transparent 1.3px);background-size:18px 18px}
+.ring-motif{background-image:radial-gradient(circle at 88% -10%,transparent 0 90px,rgba(242,181,68,.14) 91px 92px,transparent 93px 150px,rgba(242,181,68,.10) 151px 152px,transparent 153px),radial-gradient(rgba(242,181,68,.16) 1.2px,transparent 1.3px);background-size:auto,18px 18px}
+@media (hover:hover) and (pointer:fine){
+  .card-hover:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px rgba(11,31,58,.45)}
+  .nav-hover:hover{background:rgba(255,255,255,.08)}
+}
+.card-hover{transition:transform .25s ease-out,box-shadow .25s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .5s ease-out backwards}
+@keyframes sheetup{from{transform:translateY(100%)}to{transform:none}}
+.sheetup{animation:sheetup .32s cubic-bezier(.32,.72,.24,1) both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.fadein{animation:fadein .25s ease-out both}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.toastin{animation:toastin .3s ease-out both}
+@media print{
+  body *{visibility:hidden}
+  .print-area,.print-area *{visibility:visible}
+  .print-area{position:absolute;inset:0;box-shadow:none!important}
+}
